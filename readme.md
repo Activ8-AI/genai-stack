@@ -3,6 +3,96 @@ The GenAI Stack will get you started building your own GenAI application in no t
 The demo applications can serve as inspiration or as a starting point.
 Learn more about the details in the [introduction blog post](https://neo4j.com/blog/introducing-genai-stack-developers/).
 
+## 🧭 MAOS v1 Governance (Activ8-AI Fork)
+
+This fork operates under MAOS v1 (Modular Automation Operating System) governance framework, which establishes:
+
+- **Tier 3 Repository Classification**: Full governance controls with automated agent workflows
+- **Charter Compliance**: All changes must align with Charter Standards for security, modularity, and provider-agnostic design
+- **Fail-Closed Enforcement**: Required governance checks must pass before merge
+- **Human Authority**: All merges require explicit human approval
+- **Audit Trail**: Comprehensive logging and compliance tracking
+
+### Fork-Specific Governance
+
+This is an Activ8-AI maintained fork of [GenAI Stack](https://github.com/docker/genai-stack).
+
+**Upstream Synchronization**:
+- Regular syncs with upstream GenAI Stack repository
+- Activ8-AI specific modifications tracked separately
+- Governance requirements apply to Activ8-AI changes only
+
+**Contribution Guidelines**:
+- Upstream contributions should be made to the original Neo4j repository
+- Activ8-AI specific features require governance approval
+- See main repository [Activ8-AI/mcp](https://github.com/Activ8-AI/mcp) for governance details
+
+For complete governance documentation, see:
+- **Main Repository**: [Activ8-AI/mcp](https://github.com/Activ8-AI/mcp) - Primary governance standards
+- **Upstream**: [docker/genai-stack](https://github.com/docker/genai-stack) - Original project
+- **Neo4j Blog**: [GenAI Stack Introduction](https://neo4j.com/blog/introducing-genai-stack-developers/)
+- **Neo4j**: [neo4j.com](https://neo4j.com/) - Graph database platform
+
+### High-Risk Powers
+
+This GenAI application stack has specific governance requirements:
+
+- **LLM Provider Access**:
+  - Ollama local LLM server (llama2, mistral, etc.)
+  - OpenAI API (GPT-4, GPT-3.5-turbo)
+  - AWS Bedrock (Claude v2)
+  - Google Gemini API
+  - API key management and quota control
+
+- **Embedding Model Integration**:
+  - Sentence transformers (local)
+  - OpenAI embeddings
+  - AWS embeddings
+  - Ollama embeddings
+  - Google GenAI embeddings
+
+- **Neo4j Database Access**:
+  - Full read/write access to Neo4j graph database
+  - Graph query execution
+  - Node and relationship management
+  - Database credentials and connection strings
+
+- **LangChain Integration**:
+  - LangChain Smith API access
+  - Tracing and monitoring
+  - Chain execution tracking
+  - Debugging and analytics
+
+- **Docker Stack Management**:
+  - Multi-container orchestration
+  - Host system access (host.docker.internal)
+  - GPU acceleration (Linux GPU profile)
+  - Network and volume management
+
+All high-risk operations are:
+- Gated behind required human approval
+- Logged for audit compliance
+- Subject to automated security scanning
+- Governed by principle of least privilege
+- Require secure credential management
+
+### Security Notes
+
+- **API Keys**: Never commit OpenAI, AWS, or Google API keys to version control
+- **Neo4j Credentials**: Secure Neo4j username and password
+- **AWS Credentials**: Protect AWS access keys and secret keys (if using Bedrock/embeddings)
+- **Environment Variables**: Use `.env` file for all credentials (exclude from git)
+- **LLM Selection**: Be aware of cost implications for different LLM providers
+- **Ollama Access**: Secure local Ollama server endpoints
+- **Docker Security**: Review container security configurations
+- **Network Exposure**: Limit exposed ports and services
+- **LangChain Tracing**: Protect LangChain API keys and project data
+- **GPU Access**: Control GPU resource allocation (Linux GPU profile)
+- **Database Backups**: Implement Neo4j backup strategy
+- **Cost Monitoring**: Track API usage and costs for cloud LLM providers
+- **Model Selection**: Review privacy implications of different LLM options
+- **Data Privacy**: Be cautious with sensitive data in graph database
+
 # Configure
 
 Create a `.env` file from the environment template file `env.example`
